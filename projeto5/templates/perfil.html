@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="container">
+{% include "navbar.html" %}
+
+    {% if form_foto %}
+        <div class="bloco-add-img">
+          <h2>{{ usuario.username }} - Enviar foto</h2>
+
+          <form method="POST" enctype="multipart/form-data">
+            {{ form_foto.csrf_token }}
+            {{ form_foto.hidden_tag() }}
+            <div class="bloco-arquivo">
+              <label for="foto" class="botao-arquivo">
+                Escolher arquivo
+                {{ form_foto.nome_arquivo(id="foto", class="input-arquivo", required="") }}
+              </label>
+              <span id="imagem-arquivo" class=""></span>
+            </div>
+            {{ form_foto.submit(class="botao-login") }}
+          </form>
+        </div>
+    {% endif %}
+
+    <div class="conteudo">
+        {% if usuario.fotos %}
+            {% for foto in usuario.fotos %}
+                <div class="bloco-imagem">
+                    <a class="bloco-imagem" href="{{ url_for('static', filename='fotos_perfil/' ~ foto.nome_arquivo) }}" target="_blank" rel="noopener noreferrer">
+                        <img src="{{ url_for('static', filename='fotos_perfil/' ~ foto.nome_arquivo) }}" alt="{{ foto.titulo or 'Foto' }}" />
+                    </a>
+                    {% if current_user.is_authenticated and current_user.id == usuario.id %}
+                        <form method="POST" action="{{ url_for('excluir_foto', id_foto=foto.id) }}">
+                            <button class="btn btn-danger" type="submit">Excluir</button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>{{ usuario.username }} ainda não tem fotos.</p>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+  let input = document.getElementById("foto");
+  let imagemArquivo = document.getElementById("imagem-arquivo");
+
+  input.addEventListener("change", () => {
+    let inputImagem = document.querySelector("input[type=file]").files[0];
+
+    imagemArquivo.classList.add("visivel");
+    imagemArquivo.innerText = inputImagem.name;
+  });
+</script>
+{% endblock %}

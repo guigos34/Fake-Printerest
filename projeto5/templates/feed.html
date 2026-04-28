@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block body %}
+    <div class="container">
+      {% include "navbar.html" %}
+    <h1>Feed</h1>
+    <p>Bem-vindo ao seu feed!</p>
+
+    {% if fotos %}
+            
+            <div class="conteudo">
+                {% for foto in fotos %}
+                <a class="bloco-imagem" href="{{ url_for('static', filename='fotos_perfil/' ~ foto.nome_arquivo) }}" target="_blank" rel="noopener noreferrer">
+                    <img src="{{ url_for('static', filename='fotos_perfil/' ~ foto.nome_arquivo) }}" alt="Pinterest" />
+                </a>
+                {% endfor %}
+            </div>
+            
+            </div>
+            
+    {% else %}
+        <p>Ainda não tem fotos.</p>
+    {% endif %}
+{% endblock %}

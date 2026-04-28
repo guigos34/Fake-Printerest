@@ -1,0 +1,13 @@
+{%extends "base.html" %}
+    
+{% block formulario %}
+    <h1>Login</h1>
+    <form method="POST">
+        {{ form_login.csrf_token }}
+        {{ form_login.email.label }} {{ form_login.email() }}<br>
+        {{ form_login.senha.label }} {{ form_login.senha() }}<br>
+        {{ form_login.lembrar_dados.label }} {{ form_login.lembrar_dados() }}<br>
+        {{ form_login.submit_login() }}
+    </form>
+    <a href="{{ url_for('criar_conta') }}">Ainda nao tem uma conta? Criar Conta</a>
+{% endblock %}
